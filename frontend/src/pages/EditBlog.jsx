@@ -71,29 +71,29 @@ export default function EditBlog() {
 
   if (fetching) {
     return (
-      <div className="app-layout">
+      <div className="min-h-screen">
         <Navbar />
-        <div className="page-loader">
-          <div className="loader-spinner" />
+        <div className="flex items-center justify-center min-h-screen bg-gray-100">
+          <div className="w-11 h-11 border-4 border-primary-light border-t-primary rounded-full animate-spin" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="app-layout">
+    <div className="min-h-screen">
       <Navbar />
-      <main className="main-content">
-        <div className="content-wrapper narrow">
-          <div className="page-header">
-            <h1>Edit Blog</h1>
-            <p>Update your blog post</p>
+      <main className="pt-16">
+        <div className="max-w-[840px] mx-auto px-9 py-8">
+          <div className="mb-7 pt-2">
+            <h1 className="text-[1.9rem] font-bold">Edit Blog</h1>
+            <p className="text-gray-500 mt-1">Update your blog post</p>
           </div>
 
-          <div className="form-card">
-            <form onSubmit={handleSubmit} className="blog-form">
-              <div className="form-group">
-                <label htmlFor="title">Title *</label>
+          <div className="bg-white rounded-2xl p-10 shadow-brand-sm border border-gray-200">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-[22px]">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="title" className="text-sm font-medium text-secondary">Title *</label>
                 <input
                   id="title"
                   type="text"
@@ -102,14 +102,15 @@ export default function EditBlog() {
                   onChange={handleChange}
                   maxLength={200}
                   required
+                  className="w-full px-[14px] py-[10px] rounded-md border-[1.5px] border-gray-200 bg-white text-secondary text-[0.95rem] outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,166,81,0.12)]"
                 />
-                <span className="char-count">{form.title.length}/200</span>
+                <span className="text-xs text-gray-400 text-right mt-0.5">{form.title.length}/200</span>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="coverImage">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="coverImage" className="text-sm font-medium text-secondary">
                   Cover Image URL{' '}
-                  <span className="optional">(optional)</span>
+                  <span className="text-gray-400 font-normal text-xs">(optional)</span>
                 </label>
                 <input
                   id="coverImage"
@@ -118,12 +119,13 @@ export default function EditBlog() {
                   value={form.coverImage}
                   onChange={handleChange}
                   placeholder="https://example.com/image.jpg"
+                  className="w-full px-[14px] py-[10px] rounded-md border-[1.5px] border-gray-200 bg-white text-secondary text-[0.95rem] outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,166,81,0.12)]"
                 />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="tags">
-                  Tags <span className="optional">(comma-separated)</span>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="tags" className="text-sm font-medium text-secondary">
+                  Tags <span className="text-gray-400 font-normal text-xs">(comma-separated)</span>
                 </label>
                 <input
                   id="tags"
@@ -131,12 +133,13 @@ export default function EditBlog() {
                   name="tags"
                   value={form.tags}
                   onChange={handleChange}
+                  className="w-full px-[14px] py-[10px] rounded-md border-[1.5px] border-gray-200 bg-white text-secondary text-[0.95rem] outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,166,81,0.12)]"
                 />
               </div>
 
-              <div className="form-group">
-                <label htmlFor="excerpt">
-                  Excerpt <span className="optional">(optional)</span>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="excerpt" className="text-sm font-medium text-secondary">
+                  Excerpt <span className="text-gray-400 font-normal text-xs">(optional)</span>
                 </label>
                 <input
                   id="excerpt"
@@ -145,12 +148,13 @@ export default function EditBlog() {
                   value={form.excerpt}
                   onChange={handleChange}
                   maxLength={300}
+                  className="w-full px-[14px] py-[10px] rounded-md border-[1.5px] border-gray-200 bg-white text-secondary text-[0.95rem] outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,166,81,0.12)]"
                 />
-                <span className="char-count">{form.excerpt.length}/300</span>
+                <span className="text-xs text-gray-400 text-right mt-0.5">{form.excerpt.length}/300</span>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="content">Content *</label>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="content" className="text-sm font-medium text-secondary">Content *</label>
                 <textarea
                   id="content"
                   name="content"
@@ -158,18 +162,23 @@ export default function EditBlog() {
                   onChange={handleChange}
                   rows={18}
                   required
+                  className="w-full px-[14px] py-[10px] rounded-md border-[1.5px] border-gray-200 bg-white text-secondary text-[0.95rem] outline-none transition-all focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,166,81,0.12)] resize-y"
                 />
               </div>
 
-              <div className="form-actions">
+              <div className="flex gap-3 justify-end pt-2">
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="inline-flex items-center justify-center py-[11px] px-[26px] rounded-md bg-white text-gray-500 text-[0.95rem] font-medium border-[1.5px] border-gray-200 transition-all hover:border-primary hover:text-primary cursor-pointer"
                   onClick={() => navigate('/')}
                 >
                   Cancel
                 </button>
-                <button type="submit" className="btn-primary" disabled={loading}>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex items-center justify-center gap-1.5 py-[11px] px-[26px] rounded-md bg-primary text-white text-[0.95rem] font-semibold border-none cursor-pointer transition-all hover:bg-primary-dark hover:-translate-y-px hover:shadow-primary-lg disabled:opacity-60 disabled:cursor-not-allowed"
+                >
                   {loading ? 'Saving…' : 'Save Changes'}
                 </button>
               </div>

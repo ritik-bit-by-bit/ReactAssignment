@@ -33,45 +33,46 @@ export default function Home() {
   };
 
   return (
-    <div className="app-layout">
+    <div className="min-h-screen">
       <Navbar />
-      <main className="main-content">
+      <main className="pt-16">
         {/* Hero banner */}
         <div
-          className="home-hero"
+          className="text-white text-center py-[72px] px-9 bg-cover bg-center"
           style={{
             backgroundImage: `url(${heroBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center top',
           }}
         >
-          {/* <h1>
-            <span className="brand-nag">"Where Nagarro minds connect."</span>
-            <span className="brand-connect">"Share knowledge. Inspire colleagues."</span>
-          </h1> */}
-          <p>Discover and share insights across Nagarro&apos;s community</p>
-          <form className="search-form" onSubmit={handleSearch}>
+          <p className="text-[1.1rem] opacity-95 mb-8 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
+            Discover and share insights across Nagarro&apos;s community
+          </p>
+          <form className="flex gap-2.5 max-w-[560px] mx-auto" onSubmit={handleSearch}>
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search blogs by title, content or tag…"
-              className="search-input"
+              className="flex-1 px-5 py-[13px] rounded-[10px] border-none text-[0.95rem] shadow-md outline-none focus:shadow-[0_0_0_3px_rgba(255,255,255,0.45)] text-secondary"
             />
-            <button type="submit" className="btn-search">
+            <button
+              type="submit"
+              className="px-7 py-[13px] rounded-[10px] bg-secondary text-white font-semibold text-[0.95rem] border-none transition-all hover:bg-[#2d2d4a] hover:-translate-y-px"
+            >
               Search
             </button>
           </form>
         </div>
 
-        <div className="content-wrapper">
+        <div className="max-w-[1280px] mx-auto px-9 py-8">
           {blogs.length === 0 ? (
-            <div className="empty-state">
-              <div className="empty-icon">📝</div>
-              <h3>
+            <div className="text-center py-24 px-5 mt-6">
+              <div className="text-[4.5rem] mb-4">📝</div>
+              <h3 className="text-[1.35rem] font-semibold mb-2">
                 {search ? 'No blogs match your search' : 'No blogs yet'}
               </h3>
-              <p>
+              <p className="text-gray-500">
                 {search
                   ? 'Try different keywords'
                   : 'Be the first to share something!'}
@@ -79,26 +80,26 @@ export default function Home() {
             </div>
           ) : (
             <>
-              <div className="blogs-grid">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(500px,1fr))] gap-6 mt-8">
                 {blogs.map((blog) => (
                   <BlogCard key={blog.id} blog={blog} />
                 ))}
               </div>
 
               {totalPages > 1 && (
-                <div className="pagination">
+                <div className="flex items-center justify-center gap-[18px] mt-11 py-5">
                   <button
-                    className="btn-page"
+                    className="px-[22px] py-2.5 rounded-md border-[1.5px] border-gray-200 bg-white text-gray-500 font-medium text-[0.9rem] transition-all hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed"
                     onClick={() => setPage((p) => p - 1)}
                     disabled={page === 1}
                   >
                     ← Prev
                   </button>
-                  <span className="page-info">
+                  <span className="text-gray-500 text-[0.9rem]">
                     Page {page} of {totalPages}
                   </span>
                   <button
-                    className="btn-page"
+                    className="px-[22px] py-2.5 rounded-md border-[1.5px] border-gray-200 bg-white text-gray-500 font-medium text-[0.9rem] transition-all hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed"
                     onClick={() => setPage((p) => p + 1)}
                     disabled={page === totalPages}
                   >
